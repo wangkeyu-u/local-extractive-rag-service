@@ -61,7 +61,7 @@
         "RAG_API_URL=http://127.0.0.1:18765 ./scripts/demo.sh"
       ],
       "generated_artifacts": [
-        "docs/sample_handbook.pdf",
+        "data/documents/sample_handbook.pdf",
         "artifacts/evaluation/benchmark-results.json"
       ]
     },

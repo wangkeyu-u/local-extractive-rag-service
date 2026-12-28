@@ -207,3 +207,11 @@ def test_api_before_index_is_clear(client):
     response = client.post("/ask", json={"question": "What is the refund policy?"})
     assert response.status_code == 400
     assert "run POST /index first" in response.json()["detail"]
+
+
+def test_bundled_corpus_is_the_default(monkeypatch, tmp_path):
+    monkeypatch.chdir(Path(__file__).resolve().parents[1])
+    monkeypatch.delenv("RAG_DOCS_DIR", raising=False)
+    indexed = create_app(data_dir=tmp_path).state.rag.index()
+    assert "refund_policy.txt" in indexed["sources"]
+    assert "sample_handbook.pdf" in indexed["sources"]

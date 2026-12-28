@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -14,11 +15,22 @@ ROOT = Path(__file__).parents[1]
 EVAL_PATH = ROOT / "artifacts" / "evaluation" / "benchmark-results.json"
 OUTPUT_JSON = ROOT / "docs" / "resume-evidence.json"
 OUTPUT_MD = ROOT / "docs" / "RESUME_EVIDENCE.md"
-RESUME_PATH = Path("/Users/wangkeyu/Downloads/123简历.pdf")
+RESUME_PATH = Path(os.getenv("RESUME_PATH", "/Users/wangkeyu/Downloads/123简历.pdf"))
 
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def resume_source() -> dict:
+    """Describe the resume PDF, reusing the recorded entry where the private file is absent."""
+    if not RESUME_PATH.exists():
+        return json.loads(OUTPUT_JSON.read_text(encoding="utf-8"))["resume_source"]
+    return {
+        "path": str(RESUME_PATH),
+        "sha256": sha256(RESUME_PATH),
+        "page_count": len(PdfReader(RESUME_PATH).pages),
+    }
 
 
 def git(*args: str) -> str:
@@ -43,7 +55,7 @@ entries = [
             ".venv/bin/python -m pytest -q tests/test_rag.py -k 'pdf or markdown or vertical_slice'",
             "RAG_API_URL=http://127.0.0.1:18765 ./scripts/demo.sh",
         ],
-        "generated_artifacts": ["docs/sample_handbook.pdf", "artifacts/evaluation/benchmark-results.json"],
+        "generated_artifacts": ["data/documents/sample_handbook.pdf", "artifacts/evaluation/benchmark-results.json"],
     },
     {
         "id": "rag-2-hybrid-retrieval",
@@ -104,11 +116,7 @@ entries = [
 
 ledger = {
     "schema_version": 1,
-    "resume_source": {
-        "path": str(RESUME_PATH),
-        "sha256": sha256(RESUME_PATH),
-        "page_count": len(PdfReader(RESUME_PATH).pages),
-    },
+    "resume_source": resume_source(),
     "git": {
         "original_baseline": "a62ab5738031547343343ba8c3c22f7398441414",
         "round1_head": "735d0ebd27817d48e4662d6a3646ecb19130a9e0",

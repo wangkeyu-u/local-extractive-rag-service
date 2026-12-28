@@ -39,7 +39,7 @@ Recompute / test:
 
 Artifacts:
 
-- `docs/sample_handbook.pdf`
+- `data/documents/sample_handbook.pdf`
 - `artifacts/evaluation/benchmark-results.json`
 ## rag-2-hybrid-retrieval
 

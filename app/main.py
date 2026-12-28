@@ -18,7 +18,7 @@ from .service import RagService
 
 def create_app(docs_dir: Path | None = None, data_dir: Path | None = None) -> FastAPI:
     service = RagService(
-        docs_dir or Path(os.getenv("RAG_DOCS_DIR", "docs")),
+        docs_dir or Path(os.getenv("RAG_DOCS_DIR", "data/documents")),
         data_dir or Path(os.getenv("RAG_DATA_DIR", ".rag_data")),
     )
     app = FastAPI(

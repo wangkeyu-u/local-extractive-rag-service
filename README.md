@@ -57,7 +57,7 @@ Optional frontend:
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -65,7 +65,7 @@ Open `http://127.0.0.1:5173`. Vite proxies `/api` to the backend.
 
 ## API walkthrough
 
-Index `docs/*.pdf` and `docs/*.txt`:
+Index `data/documents/*.pdf`, `*.md` and `*.txt`:
 
 ```bash
 curl -sS -X POST http://127.0.0.1:8000/index

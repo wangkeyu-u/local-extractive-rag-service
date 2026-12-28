@@ -37,6 +37,6 @@ def build_pdf(pages: list[str]) -> bytes:
 
 
 if __name__ == "__main__":
-    target = Path(__file__).parents[1] / "docs" / "sample_handbook.pdf"
+    target = Path(__file__).parents[1] / "data" / "documents" / "sample_handbook.pdf"
     target.write_bytes(build_pdf(PAGES))
     print(target)
