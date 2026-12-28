@@ -31,4 +31,4 @@ jobs:
       - name: Verify image contains default corpus
         run: >-
           docker run --rm local-extractive-rag-test python -c
-          "from app.rag import build_index; assert build_index()['documents_indexed'] == 5"
+          "from app.main import app; assert app.state.rag.index()['documents_indexed'] == 6"
