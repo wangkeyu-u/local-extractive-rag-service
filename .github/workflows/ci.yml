@@ -37,3 +37,14 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm audit --audit-level=low
+
+  image:
+    name: Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t local-extractive-rag-test .
+      - name: Verify image contains default corpus
+        run: >-
+          docker run --rm local-extractive-rag-test python -c
+          "from app.rag import build_index; assert build_index()['documents_indexed'] == 5"

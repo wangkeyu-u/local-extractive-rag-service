@@ -176,7 +176,7 @@ function Sidebar({ activeView, documents, health, onNavigate, onSelectDocument }
 
       <div className="corpus-switcher">
         <span className="corpus-icon">AQ</span>
-        <span><small>ACTIVE CORPUS</small><strong>docs / local</strong></span>
+        <span><small>ACTIVE CORPUS</small><strong>data / documents</strong></span>
         <ChevronRight size={15} />
       </div>
 
@@ -292,7 +292,7 @@ function QueryWorkspace({
               id="question"
               value={question}
               onChange={(event) => onQuestion(event.target.value)}
-              placeholder="Ask something that should be in docs/*.txt"
+              placeholder="Ask something that should be in data/documents/*.txt"
               rows={3}
               onKeyDown={(event) => {
                 if (event.key === "Enter" && !event.shiftKey) {
@@ -544,7 +544,7 @@ function ConfirmDialog({ source, onConfirm, onClose, busy }) {
       <section className="confirm-dialog" role="dialog" aria-modal="true" onMouseDown={(event) => event.stopPropagation()}>
         <span className="danger-symbol"><Trash2 size={19} /></span>
         <h2>Remove this source?</h2>
-        <p><code>{source}</code> will be deleted from <code>docs/</code>. Groundline will rebuild the remaining index immediately.</p>
+        <p><code>{source}</code> will be deleted from <code>data/documents/</code>. Groundline will rebuild the remaining index immediately.</p>
         <footer><button className="secondary-action" type="button" onClick={onClose}>Cancel</button><button className="danger-action" type="button" onClick={onConfirm} disabled={busy}>{busy ? <Loader2 className="spin" size={15} /> : <Trash2 size={15} />}Delete source</button></footer>
       </section>
     </div>

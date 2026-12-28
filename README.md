@@ -1,6 +1,6 @@
 # Groundline
 
-一个本地运行、证据可追溯的抽取式 RAG 工作台。它只回答 `docs/*.txt` 中能找到的内容，不调用外部大模型，也不会把文档发出这台机器。
+一个本地运行、证据可追溯的抽取式 RAG 工作台。它只回答 `data/documents/*.txt` 中能找到的内容，不调用外部大模型，也不会把文档发出这台机器。
 
 [![CI](https://github.com/wangkeyu-u/local-extractive-rag-service/actions/workflows/ci.yml/badge.svg)](https://github.com/wangkeyu-u/local-extractive-rag-service/actions/workflows/ci.yml)
 [![Python 3.10-3.12](https://img.shields.io/badge/Python-3.10--3.12-315d88)](https://www.python.org/)
@@ -42,7 +42,7 @@ uvicorn app:app --reload
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -51,7 +51,7 @@ npm run dev
 - 工作台: [http://127.0.0.1:5174](http://127.0.0.1:5174)
 - OpenAPI: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
-Vite 会把 `/api/*` 代理到本地 FastAPI。首次打开时，如果 `docs/` 中已有文本但索引为空，界面会自动完成第一次构建。
+Vite 会把 `/api/*` 代理到本地 FastAPI。首次打开时，如果 `data/documents/` 中已有文本但索引为空，界面会自动完成第一次构建。
 
 也可以使用 Makefile：
 
@@ -66,7 +66,7 @@ make frontend-dev
 
 ## 使用方式
 
-在 Corpus 页面点击 `Add .txt` 可以导入文本。文件会写入本地 `docs/`，随后立即重建索引。选择文件后可以查看原文、词数和分块数，也可以删除文件。
+在 Corpus 页面点击 `Add .txt` 可以导入文本。文件会写入本地 `data/documents/`，随后立即重建索引。选择文件后可以查看原文、词数和分块数，也可以删除文件。
 
 在 Query 页面输入问题并运行检索。答案中的数字引用会选中右侧对应证据。右侧面板显示完整片段、相似度和命中词，方便判断答案是否真的被文档支持。
 
@@ -139,9 +139,9 @@ curl -X POST http://127.0.0.1:8000/ask \
 make check
 ```
 
-当前检查包括 24 个后端测试、Vite 生产构建和依赖审计。测试覆盖分块、索引配置、文档增删改读、路径校验、检索排名、引用、拒答和失败重建。
+当前检查包括 25 个后端测试、Vite 生产构建和依赖审计。测试覆盖分块、索引配置、文档增删改读、路径校验、检索排名、引用、拒答和失败重建。
 
-GitHub Actions 会在 push 和 pull request 上运行后端测试、前端构建与完整依赖审计。
+GitHub Actions 会在 push 和 pull request 上运行后端测试、前端构建、完整依赖审计与 Docker 镜像检查。
 
 ## 项目结构
 
@@ -151,10 +151,10 @@ GitHub Actions 会在 push 和 pull request 上运行后端测试、前端构建
 │   ├── main.py          # FastAPI routes
 │   ├── rag.py           # indexing, retrieval, extraction, corpus writes
 │   └── schemas.py       # request and response models
+├── data/documents/      # local .txt corpus
 ├── docs/
 │   ├── assets/          # GitHub preview
-│   ├── interface-plan.md
-│   └── *.txt            # local corpus
+│   └── interface-plan.md
 ├── frontend/
 │   ├── src/App.jsx      # query, corpus, checks, dialogs
 │   ├── src/styles.css   # desktop visual system
