@@ -6,7 +6,6 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-import subprocess
 from pathlib import Path
 
 from pypdf import PdfReader
@@ -15,6 +14,7 @@ ROOT = Path(__file__).parents[1]
 EVAL_PATH = ROOT / "artifacts" / "evaluation" / "benchmark-results.json"
 OUTPUT_JSON = ROOT / "docs" / "resume-evidence.json"
 OUTPUT_MD = ROOT / "docs" / "RESUME_EVIDENCE.md"
+ROUND2_START_COMMIT = "735d0ebd27817d48e4662d6a3646ecb19130a9e0"
 RESUME_PATH = Path(os.getenv("RESUME_PATH", "/Users/wangkeyu/Downloads/123简历.pdf"))
 
 
@@ -31,10 +31,6 @@ def resume_source() -> dict:
         "sha256": sha256(RESUME_PATH),
         "page_count": len(PdfReader(RESUME_PATH).pages),
     }
-
-
-def git(*args: str) -> str:
-    return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
 
 evaluation = json.loads(EVAL_PATH.read_text(encoding="utf-8"))
@@ -121,7 +117,7 @@ ledger = {
         "original_baseline": "a62ab5738031547343343ba8c3c22f7398441414",
         "round1_head": "735d0ebd27817d48e4662d6a3646ecb19130a9e0",
         "round1_tag": "codex/round1-complete",
-        "round2_start_commit": git("rev-parse", "codex/round1-complete^{}"),
+        "round2_start_commit": ROUND2_START_COMMIT,
     },
     "data_and_model": evaluation["versions"],
     "benchmark": {
